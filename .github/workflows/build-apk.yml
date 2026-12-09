@@ -15,29 +15,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: latest
+
+      - name: Accept Android SDK Licenses & Install Packages
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build APK
         env:
           GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
-        run: bash scripts/build.sh
+        run: |
+          chmod +x scripts/build.sh
+          bash scripts/build.sh
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Cuwon-apk
           path: Cuwon.apk
+          if-no-files-found: error
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -46,3 +60,4 @@ jobs:
           name: Cuwon build ${{ github.run_number }}
           files: Cuwon.apk
           make_latest: true
+          
