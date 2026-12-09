@@ -30,30 +30,25 @@ jobs:
           java-version: 21
 
       - name: Setup Android SDK
-              - uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v3
         with:
           packages: ''
-        with:
-          cmdline-tools-version: latest
 
-      - name: Accept Android SDK Licenses & Install Packages
+      - name: Install SDK packages
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         env:
           GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
-        run: |
-          chmod +x scripts/build.sh
-          bash scripts/build.sh
+        run: bash scripts/build.sh
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Cuwon-apk
           path: Cuwon.apk
-          if-no-files-found: error
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -62,4 +57,3 @@ jobs:
           name: Cuwon build ${{ github.run_number }}
           files: Cuwon.apk
           make_latest: true
-          
