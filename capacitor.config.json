@@ -1,0 +1,11 @@
+{
+  "appId": "com.cuwon.app",
+  "appName": "Cuwon",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

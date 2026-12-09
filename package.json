@@ -1,0 +1,13 @@
+{
+  "name": "cuwon-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cuwon Android app (Capacitor wrapper around www/index.html)",
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  }
+}
